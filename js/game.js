@@ -4223,7 +4223,7 @@ if (
     ctx.font = "18px Silkscreen";
 
     ctx.fillText(
-      "← BACK",
+      "← REGRESAR",
       35,
       55
     );
@@ -4326,26 +4326,22 @@ if (
     const items = [
       {
         image: this.normalSprite,
-        title: "CIRCULO",
-        description: "Un clic cuando toque la línea",
-        y: 215
+        title: "Un clic rápido",
+        y: 225
       },
       {
         image: this.doubleSprite,
-        title: "CIRCULO DOBLE",
-        description: "Dos clics rápidos en la línea",
+        title: "Dos clics rápido",
         y: 320
       },
       {
         image: this.starSprite,
         title: "ESTRELLA ESPECIAL",
-        description: "Acelera o ralentiza la música al azar",
         y: 420
       },
       {
         image: this.crossoutSprite,
-        title: "TACHE / EQUIS",
-        description: "No lo presiones: es una trampa",
+        title: "No lo presiones",
         y: 525
       }
     ];
@@ -4366,20 +4362,13 @@ if (
       ctx.fillText(
         item.title,
         460,
-        item.y - 6
+        item.y + 6
       );
 
-      ctx.font = "14px Silkscreen";
-
-      ctx.fillText(
-        item.description,
-        460,
-        item.y + 20
-      );
     }
 
     ctx.textAlign = "center";
-    ctx.fillStyle = "#781111";
+    ctx.fillStyle = "#ff0000";
     ctx.font = "15px Silkscreen";
 
     ctx.fillText(
