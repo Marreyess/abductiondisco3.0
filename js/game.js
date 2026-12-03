@@ -4824,6 +4824,16 @@ this.hallway02WalkableArea = [
     ctx.stroke();
     ctx.restore();
 
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(
+      this.trackLeft + 3,
+      108,
+      this.trackRight - this.trackLeft - 6,
+      514
+    );
+    ctx.clip();
+
     for (const note of this.notes) {
       if (
         note.status !== "pending"
@@ -4832,13 +4842,6 @@ this.hallway02WalkableArea = [
       }
 
       const y = this.getNoteY(note);
-
-      if (
-        y < 90 ||
-        y > 640
-      ) {
-        continue;
-      }
 
       let sprite;
       let color;
@@ -4904,6 +4907,8 @@ this.hallway02WalkableArea = [
       ctx.stroke();
       ctx.restore();
     }
+
+    ctx.restore();
 
     ctx.fillStyle = "#b8edff";
     ctx.font = "15px Silkscreen";
