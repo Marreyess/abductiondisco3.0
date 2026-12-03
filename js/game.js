@@ -10,7 +10,7 @@ export class Game {
     this.canvas.width = 1280;
     this.canvas.height = 720;
 
-    this.logo = this.loadImage("./assets/logo-AbduccionDisco.png");
+    this.logo = this.loadImage("./assets/Logo-AbduccionDisco.png");
     this.playImage = this.loadImage("./assets/play.png");
     this.creditsImage = this.loadImage("./assets/credits.png");
     this.studioLogo = this.loadImage("./assets/double-m-studio.jpeg");
@@ -20,9 +20,9 @@ export class Game {
 
     this.hallwayImage = this.loadImage("./assets/Pasillo01.png");
     this.hallway02Image = this.loadImage("./assets/Pasillo02.png");
-    this.hallway03Image = this.loadImage("./assets/Pasillo03.PNG");
+    this.hallway03Image = this.loadImage("./assets/Pasillo03.png");
     this.hallway03PaperImage = this.loadImage("./assets/Hoja_pasillo.png");
-    this.bachStatueImage = this.loadImage("./assets/Mini estatua Bach.png");
+    this.bachStatueImage = this.loadImage("./assets/Mini estatua Bach.PNG");
     this.princeStatueImage = this.loadImage("./assets/Mini Statua Price.PNG");
     this.investigationRoom = this.loadImage("./assets/sala-inv.png");
     this.discoRoom = this.loadImage("./assets/Sala disco.png");
