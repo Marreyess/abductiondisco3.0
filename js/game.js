@@ -157,15 +157,15 @@ export class Game {
     this.tutorialCompleted = false;
 
     this.door = {
-      x: 245,
+      x: 300,
       y: 605,
       radius: 125
     };
 
     this.walkableArea = [
-      { x: 0, y: 585 },
-      { x: 180, y: 585 },
-      { x: 260, y: 553 },
+      { x: 0, y: 610 },
+      { x: 180, y: 610 },
+      { x: 260, y: 550 },
       { x: 400, y: 548 },
       { x: 810, y: 548 },
       { x: 890, y: 565 },
@@ -649,6 +649,13 @@ this.hallway02WalkableArea = [
       pauseExit: { x: 475, y: 520, width: 307, height: 66 }
     };
 
+    this.dialogueSkipButton = {
+      x: 680,
+      y: 632,
+      width: 145,
+      height: 32
+    };
+
     this.tutorialMusicPath = "./assets/Queen - Another One Bites The Dust.wav";
     this.elvisMusicPath = "./assets/Elvis Presley - Burning Love.wav";
     this.michaelMusicPath = "./assets/Michael Jackson - Thriller.wav";
@@ -741,7 +748,21 @@ this.hallway02WalkableArea = [
       slider: null
     };
 
-    this.canvas.addEventListener("click", () => {
+    this.canvas.addEventListener("click", event => {
+      const rect = this.canvas.getBoundingClientRect();
+      const x = (event.clientX - rect.left) * (this.canvas.width / rect.width);
+      const y = (event.clientY - rect.top) * (this.canvas.height / rect.height);
+
+      if (
+        this.isDialogueActive() &&
+        this.isInside(x, y, this.dialogueSkipButton)
+      ) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        this.skipDialogue();
+        return;
+      }
+
       if (this.state === "disco" && this.activeMichaelDialogue >= 0) {
         this.activeMichaelDialogue++;
         if (this.activeMichaelDialogue >= this.michaelDialogue.length) {
@@ -768,6 +789,12 @@ this.hallway02WalkableArea = [
         }
         return;
       }
+      if (!event.repeat && event.key.toLowerCase() === "k" && this.isDialogueActive()) {
+        event.preventDefault();
+        this.skipDialogue();
+        return;
+      }
+
       if (event.repeat || !(event.key === "Enter" || event.code === "Space")) return;
       if (this.state === "dialogue") {
         event.preventDefault();
@@ -1061,6 +1088,15 @@ this.hallway02WalkableArea = [
       else if (this.isInside(x, y, this.buttons.pauseExit)) this.exitPause();
       return;
     }
+
+    if (
+      this.isDialogueActive() &&
+      this.isInside(x, y, this.dialogueSkipButton)
+    ) {
+      this.skipDialogue();
+      return;
+    }
+
     if (this.state === "menu") {
       if (this.isInside(x, y, this.buttons.play)) {
         this.resetGame();
@@ -1709,6 +1745,41 @@ this.hallway02WalkableArea = [
     }
 
     return true;
+  }
+
+  isDialogueActive() {
+    return (
+      [
+        "dialogue",
+        "elvisDialogue",
+        "elvisVictoryDialogue",
+        "victoryDialogue",
+        "bossDialogue",
+        "bossVictoryDialogue"
+      ].includes(this.state) ||
+      (this.state === "disco" && this.activeMichaelDialogue >= 0)
+    );
+  }
+
+  skipDialogue() {
+    if (!this.isDialogueActive()) return;
+
+    if (this.state === "dialogue") {
+      this.startRhythm("tutorial");
+    } else if (this.state === "elvisDialogue") {
+      this.startRhythm("elvis");
+    } else if (this.state === "bossDialogue") {
+      this.startRhythm("boss");
+    } else if (this.state === "disco" && this.activeMichaelDialogue >= 0) {
+      this.activeMichaelDialogue = -1;
+      this.startRhythm("michael");
+    } else if (this.state === "elvisVictoryDialogue") {
+      this.finishElvisVictoryDialogue();
+    } else if (this.state === "victoryDialogue") {
+      this.finishVictoryDialogue();
+    } else if (this.state === "bossVictoryDialogue") {
+      this.finishBossVictoryDialogue();
+    }
   }
 
   startDialogue() {
@@ -3278,6 +3349,32 @@ this.hallway02WalkableArea = [
     ctx.textAlign = "right";
     ctx.font = "15px Silkscreen";
     ctx.fillText(hint, 1070, 650);
+
+    const skipButton = this.dialogueSkipButton;
+    ctx.fillStyle = "#a6ff00";
+    ctx.fillRect(
+      skipButton.x,
+      skipButton.y,
+      skipButton.width,
+      skipButton.height
+    );
+    ctx.strokeStyle = "#101225";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(
+      skipButton.x,
+      skipButton.y,
+      skipButton.width,
+      skipButton.height
+    );
+    ctx.fillStyle = "#101225";
+    ctx.textAlign = "center";
+    ctx.font = "bold 14px Silkscreen";
+    ctx.fillText(
+      "SKIP [K]",
+      skipButton.x + skipButton.width / 2,
+      skipButton.y + 21
+    );
+
     ctx.restore();
   }
 
