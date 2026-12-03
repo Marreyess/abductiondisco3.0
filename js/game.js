@@ -1,4 +1,3 @@
-
 import { Player } from "./player.js";
 import { Enemy } from "./enemy.js";
 import { Character } from "./character.js";
@@ -122,7 +121,7 @@ export class Game {
       this.playerStart.y
     );
 
-    this.alien = new Enemy(260, 410, "Freddieux");
+    this.alien = new Enemy(250, 350, "Freddieux");
 
     this.elvisPosition = {
       x: 250,
@@ -1759,22 +1758,16 @@ this.hallway02WalkableArea = [
   }
 
   isPositionAllowed(x, y) {
-    const feet =
-      this.player.getFootPosition(x, y);
+    const feet = this.player.getFootPosition(x, y);
 
     const currentWalkableArea =
-  this.state === "hallway02"
-    ? this.hallway02WalkableArea
-    : this.walkableArea;
+      this.state === "hallway02"
+        ? this.hallway02WalkableArea
+        : this.walkableArea;
 
-if (
-  !this.isPointInsidePolygon(
-    feet,
-    currentWalkableArea
-  )
-) {
-  return false;
-}
+    if (!this.isPointInsidePolygon(feet, currentWalkableArea)) {
+      return false;
+    }
 
     for (const area of this.blockedAreas) {
       if (
@@ -1787,25 +1780,29 @@ if (
       }
     }
 
+    const freddieux = this.alien;
+    const freddieuxCollision = {
+      left: freddieux.x + 80,
+      right: freddieux.x + freddieux.width - 80,
+      top: freddieux.y + freddieux.height - 100,
+      bottom: freddieux.y + freddieux.height - 15
+    };
+
+    if (this.isPlayerFootprintOverlappingRectangle(feet, freddieuxCollision)) {
+      return false;
+    }
+
     return true;
   }
 
   isInvestigationPositionAllowed(x, y) {
-    const feet =
-      this.player.getFootPosition(x, y);
+    const feet = this.player.getFootPosition(x, y);
 
-    if (
-      !this.isPointInsidePolygon(
-        feet,
-        this.investigationWalkableArea
-      )
-    ) {
+    if (!this.isPointInsidePolygon(feet, this.investigationWalkableArea)) {
       return false;
     }
 
-    for (
-      const area of this.investigationBlockedAreas
-    ) {
+    for (const area of this.investigationBlockedAreas) {
       if (
         feet.x >= area.x &&
         feet.x <= area.x + area.width &&
@@ -1816,7 +1813,33 @@ if (
       }
     }
 
+    const elvis = this.elvisPosition;
+    const elvisCollision = {
+      left: elvis.x + 60,
+      right: elvis.x + elvis.width - 60,
+      top: elvis.y + elvis.height - 100,
+      bottom: elvis.y + elvis.height + 4
+    };
+
+    if (this.isPlayerFootprintOverlappingRectangle(feet, elvisCollision, 24, 6)) {
+      return false;
+    }
+
     return true;
+  }
+
+  isPlayerFootprintOverlappingRectangle(
+    feet,
+    rectangle,
+    playerFootHalfWidth = 32,
+    playerFootHalfHeight = 10
+  ) {
+    return (
+      feet.x + playerFootHalfWidth > rectangle.left &&
+      feet.x - playerFootHalfWidth < rectangle.right &&
+      feet.y + playerFootHalfHeight > rectangle.top &&
+      feet.y - playerFootHalfHeight < rectangle.bottom
+    );
   }
 
   isPointInsidePolygon(point, polygon) {
