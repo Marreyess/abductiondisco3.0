@@ -115,10 +115,15 @@ export class Game {
       x: 390,
       y: 430
     };
+    this.playerStartFeet = { x: 1030, y: 500 };
 
     this.player = new Player(
       this.playerStart.x,
       this.playerStart.y
+    );
+    this.setPlayerFeetPosition(
+      this.playerStartFeet.x,
+      this.playerStartFeet.y
     );
 
     this.alien = new Enemy(250, 350, "Freddieux");
@@ -158,17 +163,26 @@ export class Game {
     };
 
     this.walkableArea = [
-      { x: 0, y: 625 },
-      { x: 370, y: 470 },
-      { x: 1070, y: 470 },
-      { x: 1280, y: 550 },
+      { x: 0, y: 585 },
+      { x: 180, y: 585 },
+      { x: 260, y: 553 },
+      { x: 400, y: 548 },
+      { x: 810, y: 548 },
+      { x: 890, y: 565 },
+      { x: 920, y: 565 },
+      { x: 920, y: 485 },
+      { x: 1175, y: 485 },
+      { x: 1175, y: 540 },
+      { x: 1230, y: 560 },
+      { x: 1280, y: 575 },
       { x: 1280, y: 720 },
       { x: 0, y: 720 }
     ];
 
     this.blockedAreas = [
-      { x: 350, y: 440, width: 230, height: 120 },
-      { x: 1030, y: 390, width: 250, height: 220 }
+      { x: 255, y: 400, width: 230, height: 132 },
+      { x: 855, y: 405, width: 70, height: 127 },
+      { x: 1178, y: 385, width: 102, height: 154 }
     ];
 
     this.hallwayWalkableArea = [
@@ -944,8 +958,10 @@ this.hallway02WalkableArea = [
   }
 
   resetPlayerPosition() {
-    this.player.x = this.playerStart.x;
-    this.player.y = this.playerStart.y;
+    this.setPlayerFeetPosition(
+      this.playerStartFeet.x,
+      this.playerStartFeet.y
+    );
   }
 
   setPlayerFeetPosition(x, y) {
@@ -1765,17 +1781,27 @@ this.hallway02WalkableArea = [
         ? this.hallway02WalkableArea
         : this.walkableArea;
 
-    if (!this.isPointInsidePolygon(feet, currentWalkableArea)) {
+    const footHalfWidth = 20;
+    const footHalfHeight = 6;
+    const contactPoints = [
+      { x: feet.x, y: feet.y },
+      { x: feet.x - footHalfWidth, y: feet.y },
+      { x: feet.x + footHalfWidth, y: feet.y }
+    ];
+
+    if (!contactPoints.every(point =>
+      this.isPointInsidePolygon(point, currentWalkableArea)
+    )) {
       return false;
     }
 
     for (const area of this.blockedAreas) {
-      if (
-        feet.x >= area.x &&
-        feet.x <= area.x + area.width &&
-        feet.y >= area.y &&
-        feet.y <= area.y + area.height
-      ) {
+      if (this.isPlayerFootprintOverlappingRectangle(feet, {
+        left: area.x,
+        right: area.x + area.width,
+        top: area.y,
+        bottom: area.y + area.height
+      }, footHalfWidth, footHalfHeight)) {
         return false;
       }
     }
