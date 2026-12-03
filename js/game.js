@@ -654,7 +654,7 @@ this.hallway02WalkableArea = [
     this.michaelMusicPath = "./assets/Michael Jackson - Thriller.wav";
     this.bossMusicPath = "./assets/Johann Sebastian Bach.wav";
     this.bossMusicStart = 0;
-    this.bossNoteSpeed = 475;
+    this.bossNoteSpeed = 515;
     this.bossHitWindow = 0.16;
     this.bossDoubleHitWindow = 0.27;
     this.tutorialMusicStart = 50;
@@ -1996,8 +1996,8 @@ this.hallway02WalkableArea = [
     const fullDuration = this.music.duration;
     const duration = Number.isFinite(fullDuration)
       ? Math.max(0, fullDuration - this.musicStartOffset) : NaN;
-    let total = isBoss ? 120 : isMichael ? 48 : isElvis ? 36 : 24;
-    let interval = isBoss ? 0.49 : isMichael ? 0.46 : isElvis ? 0.65 : 0.85;
+    let total = isBoss ? 128 : isMichael ? 48 : isElvis ? 36 : 24;
+    let interval = isBoss ? 0.45 : isMichael ? 0.46 : isElvis ? 0.65 : 0.85;
     let first = isBoss ? 1.8 : isMichael ? 2.2 : 3;
 
     if (!isBoss && Number.isFinite(duration) && duration > 0) {
